@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-t="meta.title">Kombrio · Integrações e API para sistemas de caixa</title>
+  <meta name="description" content="Conecte o seu sistema de caixa à Kombrio: QR na caixa, código do guia, relatório do mês, NFC-e ou API REST com webhooks.">
+  <meta name="theme-color" content="#102C38">
+  <meta property="og:title" content="Kombrio · Integrações e API">
+  <meta property="og:description" content="Conecte o seu sistema de caixa à Kombrio: QR na caixa, código do guia, relatório do mês, NFC-e ou API REST com webhooks.">
+  <meta property="og:image" content="https://kombrio.com.br/icon-512.png">
+  <link rel="canonical" href="https://kombrio.com.br/integracoes.html">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&display=swap">
+  <link rel="stylesheet" href="site.css?v=9">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="./"><img src="icon.svg" alt="">kombrio<i></i></a>
+    <nav class="nav">
+      <a class="lk" href="./" data-t="nav.partners">Estabelecimentos</a>
+      <a class="lk" href="guias.html" data-t="nav.guides">Guias</a>
+      <a class="lk" href="faq.html" data-t="nav.faq">Perguntas</a>
+      <a class="lk" href="baixar.html" data-t="nav.dl">Baixar o app</a>
+      <label class="langsw" title="Idioma / Language / Langue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="langsw-l">PT</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><select aria-label="Idioma / Language / Langue"><option value="pt">Português</option><option value="en">English</option><option value="fr">Français</option></select></label>
+      <a class="btn pri sm" href="https://app.kombrio.com.br/" data-t="nav.app">Entrar</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+/* Page Integrações (10/12/2026) : style « portail développeurs » (Inter, Asaas), sans :has() ni gap flex. */
+.badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.badge.ok{background:var(--brand-soft);color:var(--brand)}
+.badge.soon{background:var(--accent-soft);color:#8a5a00}
+.badge.next{background:var(--info-bg);color:var(--link)}
+.ways{display:grid;grid-template-columns:repeat(2,1fr);grid-gap:16px}
+.way{background:#fff;border-radius:16px;padding:22px;box-shadow:0 1px 2px rgba(16,44,56,.05)}
+.way h3{font-size:1.12rem;margin-bottom:.5em}
+.way p{margin:0 0 10px;color:var(--muted)}
+.way ul{margin:0;padding-left:18px;color:var(--muted);font-size:.93rem}
+.way .lvl{font:700 .78rem var(--sys);color:var(--muted);letter-spacing:.05em;text-transform:uppercase;display:block;margin-bottom:6px}
+.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:.94rem}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;border-top:.5px solid var(--line);vertical-align:top}
+.cmp th{background:var(--bg);font-weight:600;border-top:0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px}
+.docs{display:grid;grid-template-columns:220px 1fr;grid-gap:40px;align-items:start}
+.side{position:sticky;top:84px;font-size:.92rem}
+.side b{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.side a{display:block;color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:8px}
+.side a:hover{background:var(--brand-soft);color:var(--brand)}
+.doc h2{font-size:1.6rem;margin-top:8px}
+.doc h3{font-size:1.15rem;margin-top:34px}
+.doc p,.doc li{color:#33464F}
+.doc section{scroll-margin-top:84px;padding-bottom:18px;border-bottom:.5px solid var(--line);margin-bottom:26px}
+.ep{display:flex;align-items:center;flex-wrap:wrap;background:#fff;border-radius:12px;padding:10px 14px;margin:10px 0 14px;box-shadow:0 1px 2px rgba(16,44,56,.05);font:600 .95rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.m{font-size:.75rem;font-weight:800;padding:3px 8px;border-radius:6px;margin-right:10px;color:#fff}
+.m.get{background:#2761BA}.m.post{background:#007F65}.m.patch{background:#B26A00}
+pre{background:#0E2530;color:#D6E6EA;border-radius:14px;padding:16px 18px;overflow-x:auto;-webkit-overflow-scrolling:touch;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:10px 0 18px}
+pre .k{color:#8FE8D2}pre .s{color:#F6D58E}pre .c{color:#7E98A2}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#E9EEF0;padding:1px 6px;border-radius:6px}
+.fields{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border-radius:12px;overflow:hidden;margin:8px 0 16px}
+.fields th,.fields td{padding:9px 12px;border-top:.5px solid var(--line);text-align:left;vertical-align:top}
+.fields th{background:var(--bg);border-top:0;font-weight:600}
+.fields td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap}
+.req{color:#B3261E;font-size:.8rem;font-weight:700}
+.note{background:var(--accent-soft);border-radius:12px;padding:12px 16px;color:#5c4300;font-size:.94rem;margin:12px 0 18px}
+@media (max-width:860px){.ways{grid-template-columns:1fr}.docs{grid-template-columns:1fr}.side{position:static;background:#fff;border-radius:14px;padding:6px 12px 12px}}
+</style>
+
+<main>
+  <div class="hero">
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div>
+        <span class="pill" data-t="h.pill">Integrações · API</span>
+        <h1 data-t="h.title" data-html>A Kombrio <em>conversa com o seu sistema</em> de caixa.</h1>
+        <p class="lead" data-t="h.lead">Você não precisa trocar de sistema. Escolha a forma de conectar que combina com a sua loja: do jeito mais simples, sem nenhuma integração, até a nossa API.</p>
+        <div class="btns">
+          <a class="btn yel" href="#formas" data-t="h.cta">Ver as formas de conectar</a>
+          <a class="btn ghost" href="#api" data-t="h.cta2">Documentação da API</a>
+        </div>
+        <ul class="ticks">
+          <li data-t="h.t1">Sem trocar de sistema</li>
+          <li data-t="h.t2">Dados dos clientes nunca enviados</li>
+          <li data-t="h.t3">Várias lojas numa só conta</li>
+          <li data-t="h.t4">Compatível com a NFC-e</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec" id="formas">
+    <div class="wrap">
+      <div class="kick" data-t="w.k">Formas de conectar</div>
+      <h2 data-t="w.t">Do mais simples ao mais integrado</h2>
+      <p class="intro" data-t="w.i">As três primeiras já funcionam hoje. Você pode começar por uma e mudar depois: as vendas e os guias continuam os mesmos.</p>
+      <div class="ways">
+        <div class="way"><span class="lvl" data-t="w.1l">Nível 1 · sem integração</span>
+          <h3><span data-t="w.1t">QR na caixa</span><span class="badge ok" data-t="b.ok">Disponível</span></h3>
+          <p data-t="w.1p">A equipe escaneia o QR do cliente ou o crachá do guia no app Kombrio, no celular da loja.</p>
+          <ul><li data-t="w.1a">Nada para instalar no seu sistema</li><li data-t="w.1b">Equipe de caixa sem limite</li><li data-t="w.1c">Pronto no mesmo dia</li></ul></div>
+        <div class="way"><span class="lvl" data-t="w.2l">Nível 2 · no seu sistema</span>
+          <h3><span data-t="w.2t">Código Kombrio do guia</span><span class="badge ok" data-t="b.ok">Disponível</span></h3>
+          <p data-t="w.2p">O seu sistema já tem um campo «guia» ou «vendedor»? A vendedora digita ali o código curto do guia Kombrio.</p>
+          <ul><li data-t="w.2a">Nada muda na sua caixa</li><li data-t="w.2b">O código identifica um guia ativo na Kombrio</li><li data-t="w.2c">Combina com o relatório do mês</li></ul></div>
+        <div class="way"><span class="lvl" data-t="w.3l">Nível 3 · uma vez por mês</span>
+          <h3><span data-t="w.3t">Importar o relatório do mês</span><span class="badge ok" data-t="b.ok">Disponível</span></h3>
+          <p data-t="w.3p">Exporte as vendas com guia do seu sistema (Excel ou CSV) e envie no app do gerente. A Kombrio reconhece as colunas uma vez e lembra delas nos meses seguintes.</p>
+          <ul><li data-t="w.3a">Os seus próprios códigos de guia são reconhecidos</li><li data-t="w.3b">Você confere tudo antes de enviar</li><li data-t="w.3c">Só as colunas escolhidas saem: nunca nome ou CPF de clientes</li></ul></div>
+        <div class="way"><span class="lvl" data-t="w.4l">Nível 4 · em tempo real</span>
+          <h3><span data-t="w.4t">API Kombrio</span><span class="badge soon" data-t="b.soon">Acesso antecipado</span></h3>
+          <p data-t="w.4p">O seu sistema fala direto com a Kombrio: confere o guia no momento da venda, registra a venda e recebe avisos.</p>
+          <ul><li data-t="w.4a">Para redes, franquias e equipes de TI</li><li data-t="w.4b">Ambiente de testes antes da produção</li><li data-t="w.4c">Uma chave por loja</li></ul></div>
+      </div>
+      <p class="intro" style="margin:18px 0 0;font-size:.98rem"><span class="badge next" data-t="b.next">Em breve</span> <span data-t="w.5">Planilha modelo no Google Sheets, com um menu Kombrio, para as lojas que acompanham os guias numa planilha.</span></p>
+    </div>
+  </section>
+
+  <section class="sec white" id="nfce">
+    <div class="wrap">
+      <div class="kick" data-t="nf.k">Padrão fiscal</div>
+      <h2><span data-t="nf.t">Com a NFC-e que a sua caixa já emite</span><span class="badge next" data-t="b.next">Em breve</span></h2>
+      <p class="intro" data-t="nf.i">Toda venda na loja já gera uma NFC-e, no mesmo formato em todo o Brasil. A Kombrio usa esse padrão: funciona com qualquer sistema de caixa homologado, sem desenvolvimento do seu fornecedor.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3 data-t="nf.1t">O código do guia na nota</h3><p data-t="nf.1p">Na venda, a vendedora escreve «KOMBRIO» e o código do guia nas informações complementares da NFC-e. Quase todos os sistemas já têm esse campo.</p></div>
+        <div class="step"><div class="n">2</div><h3 data-t="nf.2t">Os XML do mês</h3><p data-t="nf.2p">A loja, ou o seu contador, envia os XML das notas do mês. A Kombrio separa as notas com código de guia: valor e número vêm da nota oficial, sem digitar nada de novo.</p></div>
+        <div class="step"><div class="n">3</div><h3 data-t="nf.3t">O QR da nota, na hora</h3><p data-t="nf.3p">Na caixa, escanear o QR do cupom liga a venda à sua nota fiscal: prova da venda e nenhuma venda contada duas vezes.</p></div>
+      </div>
+      <p class="intro" style="margin:18px 0 0;font-size:.98rem" data-t="nf.nfse">Passeios e serviços: o mesmo princípio com a NFS-e nacional.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="kick" data-t="c.k">Comparar</div>
+      <h2 data-t="c.t2">Qual forma escolher?</h2>
+      <div class="tw" style="margin-top:22px"><table class="cmp">
+        <tr><th></th><th data-t="c.h1">QR na caixa</th><th data-t="c.h2">Código no sistema</th><th data-t="c.h3">Relatório do mês</th><th data-t="c.h5">NFC-e</th><th data-t="c.h4">API</th></tr>
+        <tr><td data-t="c.r1">Trabalho de TI</td><td data-t="c.none">Nenhum</td><td data-t="c.none">Nenhum</td><td data-t="c.r1c">Uma exportação por mês</td><td data-t="c.r1e">Nenhum: os XML que a loja já tem</td><td data-t="c.r1d">Integração pelo seu time ou fornecedor</td></tr>
+        <tr><td data-t="c.r2">Quando a venda aparece</td><td data-t="c.now">Na hora</td><td data-t="c.r2b">No fim do mês, com o relatório</td><td data-t="c.r2c">No fim do mês</td><td data-t="c.r2e">Na hora com o QR, ou no fim do mês com os XML</td><td data-t="c.now">Na hora</td></tr>
+        <tr><td data-t="c.r3">Ideal para</td><td data-t="c.r3a">Restaurantes, passeios, lojas sem sistema</td><td data-t="c.r3b">Lojas que já anotam o guia</td><td data-t="c.r3c">Lojas e redes com sistema de gestão</td><td data-t="c.r3e">Qualquer loja que emite NFC-e</td><td data-t="c.r3d">Redes e franquias</td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="sec white" id="api">
+    <div class="wrap">
+      <div class="kick" data-t="d.k">Para desenvolvedores</div>
+      <h2 data-t="d.t">API Kombrio · documentação</h2>
+      <div class="note" data-t="d.note">Especificação v0.1, em acesso antecipado: os endereços e os campos podem mudar antes da abertura. Peça a sua chave de testes à equipe Kombrio.</div>
+      <div class="docs">
+        <nav class="side">
+          <b data-t="s.start">Começar</b>
+          <a href="#visao" data-t="n.visao">Visão geral</a><a href="#auth" data-t="n.auth">Autenticação</a><a href="#idem" data-t="n.idem">Idempotência</a>
+          <b data-t="s.ep">Recursos</b>
+          <a href="#guias" data-t="n.guias">Conferir um guia</a><a href="#vendas" data-t="n.vendas">Registrar uma venda</a><a href="#listar" data-t="n.listar">Listar as vendas</a>
+          <a href="#corrigir" data-t="n.corrigir">Corrigir ou cancelar</a><a href="#extrato" data-t="n.extrato">Extrato do mês</a>
+          <b data-t="s.more">Mais</b>
+          <a href="#nfce-doc" data-t="n.nfce">NFC-e: código do guia</a><a href="#webhooks" data-t="n.webhooks">Webhooks</a><a href="#erros" data-t="n.erros">Erros</a><a href="#seg" data-t="n.seg">Segurança e LGPD</a>
+        </nav>
+        <div class="doc">
+          <section id="visao">
+            <h3 data-t="v.t">Visão geral</h3>
+            <p data-t="v.p">API REST com JSON, só por HTTPS. Datas no formato ISO 8601 (horário de Brasília), valores em centavos de real (inteiros). Cada chave pertence a uma loja: as vendas registradas com ela entram nessa loja e seguem as regras de comissão combinadas com a Kombrio.</p>
+            <table class="fields"><tr><th data-t="v.env">Ambiente</th><th data-t="v.url">Endereço</th></tr>
+              <tr><td data-t="v.test">Testes</td><td>https://api.kombrio.com.br/sandbox/v1</td></tr>
+              <tr><td data-t="v.prod">Produção</td><td>https://api.kombrio.com.br/v1</td></tr></table>
+          </section>
+          <section id="auth">
+            <h3 data-t="a.t">Autenticação</h3>
+            <p data-t="a.p" data-html>Envie a chave da loja no cabeçalho <code>Authorization</code>. As chaves de testes começam com <code>kb_test_</code> e as de produção com <code>kb_live_</code>. O gerente cria e revoga as chaves no app Kombrio. Nunca coloque uma chave num site ou num app aberto ao público.</p>
+<pre>curl https://api.kombrio.com.br/v1/guias/K7Q2M \
+  -H <span class="s">"Authorization: Bearer kb_live_••••••••"</span></pre>
+          </section>
+          <section id="idem">
+            <h3 data-t="i.t">Idempotência</h3>
+            <p data-t="i.p" data-html>Envie o número do cupom ou do pedido no campo <code>ticket</code>. Se a mesma venda for enviada duas vezes (queda de conexão, nova tentativa), a Kombrio devolve a venda já registrada, sem duplicar a comissão.</p>
+          </section>
+          <section id="guias">
+            <h3 data-t="g.t">Conferir um guia</h3>
+            <div class="ep"><span class="m get">GET</span>/v1/guias/{codigo}</div>
+            <p data-t="g.p">No momento da venda, confira se o código digitado é de um guia ativo na Kombrio. A resposta traz o nome e a foto do crachá, para a vendedora reconhecer o guia.</p>
+<pre>{
+  <span class="k">"codigo"</span>: <span class="s">"K7Q2M"</span>,
+  <span class="k">"nome"</span>: <span class="s">"Ana Souza"</span>,
+  <span class="k">"foto_url"</span>: <span class="s">"https://…/K7Q2M.jpg"</span>,
+  <span class="k">"status"</span>: <span class="s">"ativo"</span>,
+  <span class="k">"tipo"</span>: <span class="s">"guia"</span>
+}</pre>
+            <p data-t="g.st" data-html>Valores de <code>status</code>: <code>ativo</code>, <code>suspenso</code>, <code>encerrado</code>. Só um guia <code>ativo</code> gera comissão.</p>
+          </section>
+          <section id="vendas">
+            <h3 data-t="r.t">Registrar uma venda</h3>
+            <div class="ep"><span class="m post">POST</span>/v1/vendas</div>
+            <p data-t="r.p">Uma venda com guia presente. A Kombrio calcula a comissão com as regras da sua loja (taxa, mínimo, teto, dias sem comissão) e devolve o valor.</p>
+            <table class="fields"><tr><th data-t="f.campo">Campo</th><th data-t="f.desc">Descrição</th></tr>
+              <tr><td>data <span class="req">*</span></td><td data-t="f.data">Data e hora da venda (ISO 8601)</td></tr>
+              <tr><td>ticket <span class="req">*</span></td><td data-t="f.ticket">Número do cupom ou do pedido no seu sistema (único por loja)</td></tr>
+              <tr><td>guia <span class="req">*</span></td><td data-t="f.guia">Código Kombrio do guia, ou o seu próprio código de guia já vinculado</td></tr>
+              <tr><td>valor_centavos <span class="req">*</span></td><td data-t="f.valor">Valor da venda, em centavos</td></tr>
+              <tr><td>excluido_centavos</td><td data-t="f.excl">Parte da venda sem comissão (ex.: serviço, gorjeta), se houver</td></tr>
+              <tr><td>vendedor</td><td data-t="f.vend">Código da vendedora ou do caixa, para o seu controle</td></tr>
+              <tr><td>pessoas</td><td data-t="f.pess">Número de clientes atendidos</td></tr></table>
+<pre>curl -X POST https://api.kombrio.com.br/v1/vendas \
+  -H <span class="s">"Authorization: Bearer kb_live_••••••••"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+    "data": "2027-01-18T15:42:00-03:00",
+    "ticket": "NFC-104233",
+    "guia": "K7Q2M",
+    "valor_centavos": 38990,
+    "vendedor": "V12",
+    "pessoas": 3
+  }'</span></pre>
+            <p data-t="r.resp">Resposta (201):</p>
+<pre>{
+  <span class="k">"id"</span>: <span class="s">"vnd_8f3c1a"</span>,
+  <span class="k">"status"</span>: <span class="s">"registrada"</span>,
+  <span class="k">"comissao_centavos"</span>: <span class="s">3899</span>,
+  <span class="k">"guia"</span>: { <span class="k">"codigo"</span>: <span class="s">"K7Q2M"</span>, <span class="k">"nome"</span>: <span class="s">"Ana Souza"</span> },
+  <span class="k">"aviso"</span>: <span class="k">null</span>
+}</pre>
+            <p data-t="r.aviso" data-html>O campo <code>aviso</code> explica quando a comissão é zero (por exemplo, um dia sem comissão definido pela loja).</p>
+          </section>
+          <section id="listar">
+            <h3 data-t="l.t">Listar as vendas</h3>
+            <div class="ep"><span class="m get">GET</span>/v1/vendas?mes=2027-01</div>
+            <p data-t="l.p" data-html>As vendas da loja no mês, com o status de cada uma: <code>registrada</code>, <code>contestada</code>, <code>paga</code>, <code>cancelada</code>. Resultado paginado (100 por página, campo <code>proxima</code>).</p>
+          </section>
+          <section id="corrigir">
+            <h3 data-t="x.t">Corrigir ou cancelar</h3>
+            <div class="ep"><span class="m patch">PATCH</span>/v1/vendas/{id}</div>
+            <div class="ep"><span class="m post">POST</span>/v1/vendas/{id}/cancelar</div>
+            <p data-t="x.p" data-html>Troca, devolução ou erro de digitação: corrija o valor ou cancele a venda, sempre com um <code>motivo</code>. O guia vê a correção e o motivo no app dele. Uma venda já paga não muda: a diferença entra como ajuste no mês seguinte.</p>
+          </section>
+          <section id="extrato">
+            <h3 data-t="e.t">Extrato do mês</h3>
+            <div class="ep"><span class="m get">GET</span>/v1/extratos/2027-01</div>
+            <p data-t="e.p">O total do mês, o valor a pagar e o Pix copia e cola para pagar todas as comissões de uma vez. O mesmo extrato está no app do gerente em PDF e Excel, para o seu contador.</p>
+<pre>{
+  <span class="k">"mes"</span>: <span class="s">"2027-01"</span>,
+  <span class="k">"vendas"</span>: <span class="s">142</span>,
+  <span class="k">"vendas_centavos"</span>: <span class="s">5480300</span>,
+  <span class="k">"a_pagar_centavos"</span>: <span class="s">575432</span>,
+  <span class="k">"vencimento"</span>: <span class="s">"2027-02-07"</span>,
+  <span class="k">"pix_copia_e_cola"</span>: <span class="s">"00020126…"</span>
+}</pre>
+          </section>
+          <section id="nfce-doc">
+            <h3><span data-t="nd.t">NFC-e: código do guia</span><span class="badge next" data-t="b.next">Em breve</span></h3>
+            <p data-t="nd.p" data-html>Escreva o código do guia no campo de informações complementares da nota (<code>infAdic/infCpl</code>), no formato <code>KOMBRIO</code> + espaço + código. O resto do texto do campo continua livre.</p>
+<pre><span class="c">&lt;infAdic&gt;</span>
+  <span class="c">&lt;infCpl&gt;</span><span class="s">KOMBRIO K7Q2M</span> · Obrigado pela visita!<span class="c">&lt;/infCpl&gt;</span>
+<span class="c">&lt;/infAdic&gt;</span></pre>
+            <p data-t="nd.p2">Envio dos XML: no app do gerente (arquivo .zip ou vários .xml) ou pela API.</p>
+            <div class="ep"><span class="m post">POST</span>/v1/notas</div>
+            <p data-t="nd.p3">A Kombrio lê a chave de acesso, a data, o valor total e o código do guia de cada nota. Notas canceladas e notas sem código de guia são ignoradas. A mesma chave de acesso nunca é contada duas vezes.</p>
+          </section>
+          <section id="webhooks">
+            <h3 data-t="w2.t">Webhooks</h3>
+            <p data-t="w2.p" data-html>Informe um endereço HTTPS e a Kombrio avisa o seu sistema. Cada aviso é assinado no cabeçalho <code>X-Kombrio-Assinatura</code> (HMAC SHA-256 com o seu segredo) e reenviado até a sua resposta 2xx.</p>
+            <table class="fields"><tr><th data-t="w2.ev">Evento</th><th data-t="f.desc">Descrição</th></tr>
+              <tr><td>venda.contestada</td><td data-t="w2.1">O guia contestou uma venda</td></tr>
+              <tr><td>extrato.fechado</td><td data-t="w2.2">O extrato do mês está pronto para pagar</td></tr>
+              <tr><td>pagamento.recebido</td><td data-t="w2.3">A Kombrio recebeu o seu Pix</td></tr>
+              <tr><td>guia.suspenso</td><td data-t="w2.4">Um guia deixou de estar ativo</td></tr></table>
+          </section>
+          <section id="erros">
+            <h3 data-t="er.t">Erros</h3>
+            <table class="fields"><tr><th>HTTP</th><th data-t="f.desc">Descrição</th></tr>
+              <tr><td>400</td><td data-t="er.400">Campo ausente ou em formato errado</td></tr>
+              <tr><td>401</td><td data-t="er.401">Chave ausente, inválida ou revogada</td></tr>
+              <tr><td>404</td><td data-t="er.404">Guia ou venda não encontrados</td></tr>
+              <tr><td>409</td><td data-t="er.409">Venda já paga: use um ajuste</td></tr>
+              <tr><td>422</td><td data-t="er.422">Guia não ativo ou loja pausada</td></tr>
+              <tr><td>429</td><td data-t="er.429">Muitas chamadas: até 60 por minuto por chave</td></tr></table>
+<pre>{ <span class="k">"erro"</span>: { <span class="k">"codigo"</span>: <span class="s">"guia_inativo"</span>, <span class="k">"mensagem"</span>: <span class="s">"Este guia não está ativo na Kombrio."</span> } }</pre>
+          </section>
+          <section id="seg" style="border-bottom:0">
+            <h3 data-t="sg.t">Segurança e LGPD</h3>
+            <ul>
+              <li data-t="sg.1">Só os dados da venda: nunca nome, CPF ou cartão dos seus clientes.</li>
+              <li data-t="sg.2">HTTPS obrigatório; chaves por loja, revogáveis a qualquer momento.</li>
+              <li data-t="sg.3">Cada chamada fica registrada: quem, quando, o quê.</li>
+              <li data-t="sg.4">Dados guardados na nuvem, com cópia de segurança todas as noites.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contato">
+    <div class="wrap">
+      <div class="band dark">
+        <div><h2 data-t="ct.t">Quer conectar o seu sistema?</h2><p data-t="ct.p">Conte qual sistema de caixa ou de gestão você usa. A equipe Kombrio indica a melhor forma e libera o acesso antecipado à API.</p></div>
+        <div><div class="btns"><a class="btn yel" data-wa href="https://wa.me/5521995852273" data-t="c.wa">Falar pelo WhatsApp</a></div><a class="mail" style="color:#CFE3E0" href="mailto:contato@kombrio.com.br?subject=API%20Kombrio">contato@kombrio.com.br</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+window.PAGE_T = {
+  en: {
+    'meta.title': 'Kombrio · Integrations and API for point-of-sale systems',
+    'h.pill': 'Integrations · API', 'h.title': 'Kombrio <em>talks to your</em> point-of-sale system.',
+    'h.lead': 'No need to change systems. Pick the way to connect that suits your shop: from the simplest, with no integration at all, up to our API.',
+    'h.cta': 'See the ways to connect', 'h.cta2': 'API documentation',
+    'h.t1': 'Keep your current system', 'h.t2': 'Customer data never sent', 'h.t3': 'Several shops in one account', 'h.t4': 'Works with NFC-e',
+    'w.k': 'Ways to connect', 'w.t': 'From the simplest to the most integrated',
+    'w.i': 'The first three already work today. Start with one and switch later: sales and guides stay the same.',
+    'b.ok': 'Available', 'b.soon': 'Early access', 'b.next': 'Coming soon',
+    'w.1l': 'Level 1 · no integration', 'w.1t': 'QR at the till', 'w.1p': 'Your team scans the client’s QR or the guide’s badge in the Kombrio app, on the shop’s phone.',
+    'w.1a': 'Nothing to install in your system', 'w.1b': 'Unlimited till staff', 'w.1c': 'Ready the same day',
+    'w.2l': 'Level 2 · in your system', 'w.2t': 'Guide’s Kombrio code', 'w.2p': 'Does your system already have a “guide” or “salesperson” field? The salesperson types the guide’s short Kombrio code there.',
+    'w.2a': 'Nothing changes at your till', 'w.2b': 'The code identifies an active Kombrio guide', 'w.2c': 'Works together with the monthly report',
+    'w.3l': 'Level 3 · once a month', 'w.3t': 'Import the monthly report', 'w.3p': 'Export the sales with a guide from your system (Excel or CSV) and upload them in the manager app. Kombrio recognises the columns once and remembers them in the following months.',
+    'w.3a': 'Your own guide codes are recognised', 'w.3b': 'You check everything before sending', 'w.3c': 'Only the chosen columns leave: never customer names or CPF',
+    'w.4l': 'Level 4 · real time', 'w.4t': 'Kombrio API', 'w.4p': 'Your system talks to Kombrio directly: it checks the guide at the moment of sale, records the sale and receives notifications.',
+    'w.4a': 'For chains, franchises and IT teams', 'w.4b': 'Test environment before production', 'w.4c': 'One key per shop',
+    'w.5': 'Google Sheets template with a Kombrio menu, for shops that track their guides in a spreadsheet.',
+    'nf.k': 'Tax standard', 'nf.t': 'With the NFC-e your till already issues',
+    'nf.i': 'Every sale in a shop already produces an NFC-e, in the same format all over Brazil. Kombrio uses this standard: it works with any certified point-of-sale system, with no development from your software supplier.',
+    'nf.1t': 'The guide’s code on the receipt', 'nf.1p': 'At the sale, the salesperson writes “KOMBRIO” and the guide’s code in the NFC-e additional information. Almost every system already has this field.',
+    'nf.2t': 'The month’s XML files', 'nf.2p': 'The shop, or its accountant, sends the month’s NFC-e XML files. Kombrio picks the receipts with a guide code: amount and number come from the official receipt, with nothing typed again.',
+    'nf.3t': 'The receipt’s QR, right away', 'nf.3p': 'At the till, scanning the receipt’s QR links the sale to its tax receipt: proof of the sale, and no sale counted twice.',
+    'nf.nfse': 'Tours and services: the same principle with the national NFS-e.',
+    'c.k': 'Compare', 'c.t2': 'Which way to choose?',
+    'c.h1': 'QR at the till', 'c.h2': 'Code in the system', 'c.h3': 'Monthly report', 'c.h5': 'NFC-e', 'c.h4': 'API',
+    'c.r1': 'IT work', 'c.none': 'None', 'c.r1c': 'One export a month', 'c.r1e': 'None: the XML files the shop already has', 'c.r1d': 'Integration by your team or supplier',
+    'c.r2': 'When the sale shows up', 'c.now': 'Right away', 'c.r2b': 'At the end of the month, with the report', 'c.r2c': 'At the end of the month', 'c.r2e': 'Right away with the QR, or at month end with the XML',
+    'c.r3': 'Best for', 'c.r3a': 'Restaurants, tours, shops without a system', 'c.r3b': 'Shops that already note the guide', 'c.r3c': 'Shops and chains with a management system', 'c.r3e': 'Any shop that issues NFC-e', 'c.r3d': 'Chains and franchises',
+    'd.k': 'For developers', 'd.t': 'Kombrio API · documentation',
+    'd.note': 'Specification v0.1, in early access: addresses and fields may change before launch. Ask the Kombrio team for your test key.',
+    's.start': 'Getting started', 's.ep': 'Resources', 's.more': 'More',
+    'n.visao': 'Overview', 'n.auth': 'Authentication', 'n.idem': 'Idempotency', 'n.guias': 'Check a guide', 'n.vendas': 'Record a sale', 'n.listar': 'List sales',
+    'n.corrigir': 'Correct or cancel', 'n.extrato': 'Monthly statement', 'n.nfce': 'NFC-e: guide code', 'n.webhooks': 'Webhooks', 'n.erros': 'Errors', 'n.seg': 'Security and LGPD',
+    'v.t': 'Overview',
+    'v.p': 'REST API with JSON, HTTPS only. Dates in ISO 8601 (Brasília time), amounts in integer cents of real. Each key belongs to one shop: sales recorded with it go to that shop and follow the commission rules agreed with Kombrio.',
+    'v.env': 'Environment', 'v.url': 'Address', 'v.test': 'Test', 'v.prod': 'Production',
+    'a.t': 'Authentication',
+    'a.p': 'Send the shop key in the <code>Authorization</code> header. Test keys start with <code>kb_test_</code> and production keys with <code>kb_live_</code>. The manager creates and revokes keys in the Kombrio app. Never put a key in a public website or app.',
+    'i.t': 'Idempotency',
+    'i.p': 'Send the receipt or order number in the <code>ticket</code> field. If the same sale is sent twice (dropped connection, retry), Kombrio returns the sale already recorded, without duplicating the commission.',
+    'g.t': 'Check a guide',
+    'g.p': 'At the moment of sale, check that the code typed belongs to an active Kombrio guide. The response includes the badge name and photo, so the salesperson can recognise the guide.',
+    'g.st': '<code>status</code> values: <code>ativo</code>, <code>suspenso</code>, <code>encerrado</code>. Only an <code>ativo</code> guide earns commission.',
+    'r.t': 'Record a sale',
+    'r.p': 'A sale with the guide present. Kombrio calculates the commission with your shop’s rules (rate, minimum, cap, no-commission days) and returns the amount.',
+    'f.campo': 'Field', 'f.desc': 'Description', 'f.data': 'Date and time of the sale (ISO 8601)', 'f.ticket': 'Receipt or order number in your system (unique per shop)',
+    'f.guia': 'The guide’s Kombrio code, or your own guide code once linked', 'f.valor': 'Sale amount, in cents', 'f.excl': 'Part of the sale without commission (e.g. service charge, tip), if any',
+    'f.vend': 'Salesperson or till code, for your own records', 'f.pess': 'Number of customers served',
+    'r.resp': 'Response (201):', 'r.aviso': 'The <code>aviso</code> field explains when the commission is zero (for example, a no-commission day set by the shop).',
+    'l.t': 'List sales',
+    'l.p': 'The shop’s sales for the month, each with its status: <code>registrada</code>, <code>contestada</code>, <code>paga</code>, <code>cancelada</code>. Paginated (100 per page, <code>proxima</code> field).',
+    'x.t': 'Correct or cancel',
+    'x.p': 'Exchange, refund or typing error: correct the amount or cancel the sale, always with a <code>motivo</code>. The guide sees the correction and the reason in their app. A sale already paid does not change: the difference becomes an adjustment the following month.',
+    'e.t': 'Monthly statement',
+    'e.p': 'The month’s total, the amount due and the Pix copy-and-paste code to pay all commissions at once. The same statement is in the manager app as PDF and Excel, for your accountant.',
+    'nd.t': 'NFC-e: guide code',
+    'nd.p': 'Write the guide’s code in the receipt’s additional information field (<code>infAdic/infCpl</code>), as <code>KOMBRIO</code> + space + code. The rest of the field stays free.',
+    'nd.p2': 'Sending the XML files: in the manager app (a .zip file or several .xml files) or through the API.',
+    'nd.p3': 'Kombrio reads the access key, date, total amount and guide code of each receipt. Cancelled receipts and receipts without a guide code are ignored. The same access key is never counted twice.',
+    'w2.t': 'Webhooks',
+    'w2.p': 'Give an HTTPS address and Kombrio notifies your system. Each notification is signed in the <code>X-Kombrio-Assinatura</code> header (HMAC SHA-256 with your secret) and resent until you answer 2xx.',
+    'w2.ev': 'Event', 'w2.1': 'The guide disputed a sale', 'w2.2': 'The monthly statement is ready to pay', 'w2.3': 'Kombrio received your Pix', 'w2.4': 'A guide is no longer active',
+    'er.t': 'Errors', 'er.400': 'Missing field or wrong format', 'er.401': 'Missing, invalid or revoked key', 'er.404': 'Guide or sale not found',
+    'er.409': 'Sale already paid: use an adjustment', 'er.422': 'Guide not active or shop paused', 'er.429': 'Too many calls: up to 60 per minute per key',
+    'sg.t': 'Security and LGPD', 'sg.1': 'Only sale data: never your customers’ names, CPF or cards.', 'sg.2': 'HTTPS required; keys per shop, revocable at any time.',
+    'sg.3': 'Every call is logged: who, when, what.', 'sg.4': 'Data kept in the cloud, backed up every night.',
+    'ct.t': 'Want to connect your system?', 'ct.p': 'Tell us which point-of-sale or management system you use. The Kombrio team will suggest the best way and open early access to the API.'
+  },
+  fr: {
+    'meta.title': 'Kombrio · Intégrations et API pour logiciels de caisse',
+    'h.pill': 'Intégrations · API', 'h.title': 'Kombrio <em>parle avec votre logiciel</em> de caisse.',
+    'h.lead': 'Pas besoin de changer de logiciel. Choisissez la façon de vous connecter qui convient à votre boutique : de la plus simple, sans aucune intégration, jusqu’à notre API.',
+    'h.cta': 'Voir les façons de se connecter', 'h.cta2': 'Documentation de l’API',
+    'h.t1': 'Sans changer de logiciel', 'h.t2': 'Données des clients jamais envoyées', 'h.t3': 'Plusieurs boutiques dans un seul compte', 'h.t4': 'Compatible NFC-e',
+    'w.k': 'Façons de se connecter', 'w.t': 'De la plus simple à la plus intégrée',
+    'w.i': 'Les trois premières fonctionnent déjà aujourd’hui. Commencez par l’une et changez ensuite : les ventes et les guides restent les mêmes.',
+    'b.ok': 'Disponible', 'b.soon': 'Accès anticipé', 'b.next': 'Bientôt',
+    'w.1l': 'Niveau 1 · sans intégration', 'w.1t': 'QR à la caisse', 'w.1p': 'L’équipe scanne le QR du client ou le badge du guide dans l’app Kombrio, sur le téléphone de la boutique.',
+    'w.1a': 'Rien à installer dans votre logiciel', 'w.1b': 'Équipe de caisse sans limite', 'w.1c': 'Prêt le jour même',
+    'w.2l': 'Niveau 2 · dans votre logiciel', 'w.2t': 'Code Kombrio du guide', 'w.2p': 'Votre logiciel a déjà un champ « guide » ou « vendeur » ? La vendeuse y tape le code court du guide Kombrio.',
+    'w.2a': 'Rien ne change à votre caisse', 'w.2b': 'Le code identifie un guide actif sur Kombrio', 'w.2c': 'Va de pair avec le relevé du mois',
+    'w.3l': 'Niveau 3 · une fois par mois', 'w.3t': 'Importer le relevé du mois', 'w.3p': 'Exportez les ventes avec guide de votre logiciel (Excel ou CSV) et envoyez-les dans l’app du gérant. Kombrio reconnaît les colonnes une fois et s’en souvient les mois suivants.',
+    'w.3a': 'Vos propres codes de guide sont reconnus', 'w.3b': 'Vous vérifiez tout avant l’envoi', 'w.3c': 'Seules les colonnes choisies partent : jamais le nom ni le CPF des clients',
+    'w.4l': 'Niveau 4 · en temps réel', 'w.4t': 'API Kombrio', 'w.4p': 'Votre logiciel parle directement à Kombrio : il vérifie le guide au moment de la vente, enregistre la vente et reçoit des avis.',
+    'w.4a': 'Pour les réseaux, franchises et équipes informatiques', 'w.4b': 'Environnement de test avant la production', 'w.4c': 'Une clé par boutique',
+    'w.5': 'Modèle Google Sheets avec un menu Kombrio, pour les boutiques qui suivent leurs guides dans un tableur.',
+    'nf.k': 'Norme fiscale', 'nf.t': 'Avec la NFC-e que votre caisse émet déjà',
+    'nf.i': 'Chaque vente en boutique produit déjà une NFC-e, au même format dans tout le Brésil. Kombrio s’appuie sur cette norme : cela marche avec tout logiciel de caisse homologué, sans développement de votre fournisseur.',
+    'nf.1t': 'Le code du guide sur la note', 'nf.1p': 'À la vente, la vendeuse écrit « KOMBRIO » et le code du guide dans les informations complémentaires de la NFC-e. Presque tous les logiciels ont déjà ce champ.',
+    'nf.2t': 'Les XML du mois', 'nf.2p': 'La boutique, ou son comptable, envoie les XML des notes du mois. Kombrio garde les notes avec un code guide : montant et numéro viennent de la note officielle, sans rien ressaisir.',
+    'nf.3t': 'Le QR de la note, tout de suite', 'nf.3p': 'À la caisse, scanner le QR du ticket relie la vente à sa note fiscale : preuve de la vente, et aucune vente comptée deux fois.',
+    'nf.nfse': 'Sorties et services : le même principe avec la NFS-e nationale.',
+    'c.k': 'Comparer', 'c.t2': 'Quelle façon choisir ?',
+    'c.h1': 'QR à la caisse', 'c.h2': 'Code dans le logiciel', 'c.h3': 'Relevé du mois', 'c.h5': 'NFC-e', 'c.h4': 'API',
+    'c.r1': 'Travail informatique', 'c.none': 'Aucun', 'c.r1c': 'Un export par mois', 'c.r1e': 'Aucun : les XML que la boutique a déjà', 'c.r1d': 'Intégration par votre équipe ou votre fournisseur',
+    'c.r2': 'Quand la vente apparaît', 'c.now': 'Tout de suite', 'c.r2b': 'En fin de mois, avec le relevé', 'c.r2c': 'En fin de mois', 'c.r2e': 'Tout de suite avec le QR, ou en fin de mois avec les XML',
+    'c.r3': 'Idéal pour', 'c.r3a': 'Restaurants, sorties, boutiques sans logiciel', 'c.r3b': 'Boutiques qui notent déjà le guide', 'c.r3c': 'Boutiques et réseaux avec un logiciel de gestion', 'c.r3e': 'Toute boutique qui émet des NFC-e', 'c.r3d': 'Réseaux et franchises',
+    'd.k': 'Pour les développeurs', 'd.t': 'API Kombrio · documentation',
+    'd.note': 'Spécification v0.1, en accès anticipé : les adresses et les champs peuvent changer avant l’ouverture. Demandez votre clé de test à l’équipe Kombrio.',
+    's.start': 'Commencer', 's.ep': 'Ressources', 's.more': 'Plus',
+    'n.visao': 'Vue d’ensemble', 'n.auth': 'Authentification', 'n.idem': 'Idempotence', 'n.guias': 'Vérifier un guide', 'n.vendas': 'Enregistrer une vente', 'n.listar': 'Lister les ventes',
+    'n.corrigir': 'Corriger ou annuler', 'n.extrato': 'Relevé du mois', 'n.nfce': 'NFC-e : code du guide', 'n.webhooks': 'Webhooks', 'n.erros': 'Erreurs', 'n.seg': 'Sécurité et LGPD',
+    'v.t': 'Vue d’ensemble',
+    'v.p': 'API REST en JSON, uniquement en HTTPS. Dates au format ISO 8601 (heure de Brasília), montants en centimes de real (entiers). Chaque clé appartient à une boutique : les ventes enregistrées avec elle vont dans cette boutique et suivent les règles de commission convenues avec Kombrio.',
+    'v.env': 'Environnement', 'v.url': 'Adresse', 'v.test': 'Test', 'v.prod': 'Production',
+    'a.t': 'Authentification',
+    'a.p': 'Envoyez la clé de la boutique dans l’en-tête <code>Authorization</code>. Les clés de test commencent par <code>kb_test_</code> et celles de production par <code>kb_live_</code>. Le gérant crée et révoque les clés dans l’app Kombrio. Ne mettez jamais une clé dans un site ou une app ouverts au public.',
+    'i.t': 'Idempotence',
+    'i.p': 'Envoyez le numéro du ticket ou de la commande dans le champ <code>ticket</code>. Si la même vente est envoyée deux fois (coupure, nouvel essai), Kombrio renvoie la vente déjà enregistrée, sans doubler la commission.',
+    'g.t': 'Vérifier un guide',
+    'g.p': 'Au moment de la vente, vérifiez que le code tapé appartient à un guide actif sur Kombrio. La réponse donne le nom et la photo du badge, pour que la vendeuse reconnaisse le guide.',
+    'g.st': 'Valeurs de <code>status</code> : <code>ativo</code>, <code>suspenso</code>, <code>encerrado</code>. Seul un guide <code>ativo</code> donne droit à une commission.',
+    'r.t': 'Enregistrer une vente',
+    'r.p': 'Une vente avec le guide présent. Kombrio calcule la commission avec les règles de votre boutique (taux, minimum, plafond, jours sans commission) et renvoie le montant.',
+    'f.campo': 'Champ', 'f.desc': 'Description', 'f.data': 'Date et heure de la vente (ISO 8601)', 'f.ticket': 'Numéro du ticket ou de la commande dans votre logiciel (unique par boutique)',
+    'f.guia': 'Code Kombrio du guide, ou votre propre code de guide déjà relié', 'f.valor': 'Montant de la vente, en centimes', 'f.excl': 'Part de la vente sans commission (ex. : service, pourboire), s’il y en a',
+    'f.vend': 'Code de la vendeuse ou de la caisse, pour votre suivi', 'f.pess': 'Nombre de clients servis',
+    'r.resp': 'Réponse (201) :', 'r.aviso': 'Le champ <code>aviso</code> explique quand la commission est à zéro (par exemple, un jour sans commission fixé par la boutique).',
+    'l.t': 'Lister les ventes',
+    'l.p': 'Les ventes de la boutique dans le mois, chacune avec son état : <code>registrada</code>, <code>contestada</code>, <code>paga</code>, <code>cancelada</code>. Résultat paginé (100 par page, champ <code>proxima</code>).',
+    'x.t': 'Corriger ou annuler',
+    'x.p': 'Échange, retour ou erreur de saisie : corrigez le montant ou annulez la vente, toujours avec un <code>motivo</code>. Le guide voit la correction et le motif dans son app. Une vente déjà payée ne change plus : la différence devient un ajustement le mois suivant.',
+    'e.t': 'Relevé du mois',
+    'e.p': 'Le total du mois, le montant à payer et le Pix copia e cola pour payer toutes les commissions d’un coup. Le même relevé est dans l’app du gérant en PDF et Excel, pour votre comptable.',
+    'nd.t': 'NFC-e : code du guide',
+    'nd.p': 'Écrivez le code du guide dans le champ d’informations complémentaires de la note (<code>infAdic/infCpl</code>), sous la forme <code>KOMBRIO</code> + espace + code. Le reste du champ reste libre.',
+    'nd.p2': 'Envoi des XML : dans l’app du gérant (un fichier .zip ou plusieurs .xml) ou par l’API.',
+    'nd.p3': 'Kombrio lit la clé d’accès, la date, le montant total et le code du guide de chaque note. Les notes annulées et les notes sans code guide sont ignorées. Une même clé d’accès n’est jamais comptée deux fois.',
+    'w2.t': 'Webhooks',
+    'w2.p': 'Indiquez une adresse HTTPS et Kombrio prévient votre logiciel. Chaque avis est signé dans l’en-tête <code>X-Kombrio-Assinatura</code> (HMAC SHA-256 avec votre secret) et renvoyé jusqu’à votre réponse 2xx.',
+    'w2.ev': 'Événement', 'w2.1': 'Le guide a contesté une vente', 'w2.2': 'Le relevé du mois est prêt à payer', 'w2.3': 'Kombrio a reçu votre Pix', 'w2.4': 'Un guide n’est plus actif',
+    'er.t': 'Erreurs', 'er.400': 'Champ manquant ou mal formé', 'er.401': 'Clé manquante, invalide ou révoquée', 'er.404': 'Guide ou vente introuvable',
+    'er.409': 'Vente déjà payée : utilisez un ajustement', 'er.422': 'Guide inactif ou boutique en pause', 'er.429': 'Trop d’appels : 60 par minute et par clé au maximum',
+    'sg.t': 'Sécurité et LGPD', 'sg.1': 'Seulement les données de la vente : jamais le nom, le CPF ni la carte de vos clients.', 'sg.2': 'HTTPS obligatoire ; une clé par boutique, révocable à tout moment.',
+    'sg.3': 'Chaque appel est enregistré : qui, quand, quoi.', 'sg.4': 'Données conservées dans le cloud, sauvegardées chaque nuit.',
+    'ct.t': 'Vous voulez connecter votre logiciel ?', 'ct.p': 'Dites-nous quel logiciel de caisse ou de gestion vous utilisez. L’équipe Kombrio vous indique la meilleure façon et ouvre l’accès anticipé à l’API.'
+  }
+};
+
+</script>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="./"><img src="icon.svg" alt="">kombrio<i></i></a>
+    <div class="links"><a href="faq.html" data-t="nav.faq">Perguntas</a><a href="baixar.html" data-t="nav.dl">Baixar o app</a><a href="integracoes.html" data-t="ft.api">Integrações · API</a><a href="https://app.kombrio.com.br/client/#/privacidade" data-t="ft.priv">Política de privacidade</a><span class="soon" data-t="ft.terms">Termos de uso (em breve)</span></div>
+    <div class="ft-contact"><a href="mailto:contato@kombrio.com.br">contato@kombrio.com.br</a><a data-wa href="https://wa.me/5521995852273">WhatsApp +55 21 99585-2273</a><span data-t="ft.city">© 2026 Kombrio · Rio de Janeiro</span></div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Menu">
+  <a href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5M4 9v11h16V9M9 20v-6h6v6"/></svg><span data-t="nav.partners">Estabelecimentos</span></a>
+  <a href="guias.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a7 7 0 0 1 16 0v1"/></svg><span data-t="nav.guides">Guias</span></a>
+  <a href="faq.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg><span data-t="nav.faq">Perguntas</span></a>
+  <a href="baixar.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-t="nav.dl">Baixar o app</span></a>
+</nav>
+
+<script src="site.js?v=9"></script>
+</body>
+</html>
