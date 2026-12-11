@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-t="meta.title">Kombrio · Mais clientes, menos burocracia</title>
-  <meta name="description" content="Restaurantes, lojas, atividades e serviços: guias de turismo recomendam o seu estabelecimento. A Kombrio organiza as indicações, as vendas e as comissões. Sem mensalidade.">
+  <meta name="description" content="Restaurantes, lojas, atividades e serviços: guias de turismo recomendam o seu estabelecimento. A Kombrio organiza as indicações, as vendas e as comissões. A partir de R$ 0 por mês, com 30 dias grátis.">
   <meta name="theme-color" content="#102C38">
   <meta property="og:title" content="Kombrio · Mais clientes, menos burocracia">
   <meta property="og:description" content="Guias de turismo recomendam o seu estabelecimento. A Kombrio organiza as indicações, o acompanhamento das vendas e a gestão das comissões.">
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&display=swap">
-  <link rel="stylesheet" href="site.css?v=9">
+  <link rel="stylesheet" href="site.css?v=10">
 </head>
 <body>
 <header class="top">
@@ -23,6 +23,7 @@
     <a class="logo" href="./"><img src="icon.svg" alt="">kombrio<i></i></a>
     <nav class="nav">
       <a class="lk on" href="./" data-t="nav.partners">Estabelecimentos</a>
+      <a class="lk" href="planos.html" data-t="nav.plans">Planos</a>
       <a class="lk" href="guias.html" data-t="nav.guides">Guias</a>
       <a class="lk" href="faq.html" data-t="nav.faq">Perguntas</a>
       <a class="lk" href="baixar.html" data-t="nav.dl">Baixar o app</a>
@@ -45,7 +46,7 @@
         </div>
         <ul class="ticks">
           <li data-t="h.t1">Cadastro gratuito</li>
-          <li data-t="h.t2">Sem mensalidade</li>
+          <li><a href="planos.html" style="color:inherit" data-t="h.t2">30 dias grátis, a partir de R$ 0 por mês</a></li>
           <li data-t="h.t3">Nada para instalar</li>
         </ul>
       </div>
@@ -101,7 +102,7 @@
       <h2 data-t="f.t">O essencial em poucas linhas</h2>
       <div class="faq" style="margin-top:24px">
         <div class="group">
-          <details><summary data-t="f.1q">Quanto custa?</summary><p data-t="f.1a">O cadastro é gratuito e não há mensalidade. Você paga a comissão que escolheu. Quando o guia está presente, há também uma taxa de gestão, mostrada antes do pagamento. Sem venda, nenhuma comissão.</p></details>
+          <details><summary data-t="f.1q">Quanto custa?</summary><p data-t="f.1a">O cadastro é gratuito e os planos começam em R$ 0 por mês, com 30 dias grátis. Você paga a comissão que escolheu; quando o guia está presente, há também uma taxa de gestão de 10 % dessa comissão. Sem venda, nenhuma comissão. Veja a página Planos.</p></details>
           <details><summary data-t="f.2q">Preciso de equipamento?</summary><p data-t="f.2a">Não. Qualquer celular com câmera serve. A Kombrio funciona no navegador; se quiser, adicione o atalho à tela inicial.</p></details>
           <details><summary data-t="f.3q">Por que confiar na Kombrio?</summary><p data-t="f.3a">Tudo fica registrado. No seu painel e no relatório mensal, cada visita aparece com o guia, o valor da venda e a comissão. Antes de pagar, você pode contestar uma visita. Cada guia tem o registro Cadastur conferido pela Kombrio antes de receber qualquer repasse.</p></details>
         </div>
@@ -144,7 +145,7 @@
 <footer>
   <div class="wrap">
     <a class="logo" href="./"><img src="icon.svg" alt="">kombrio<i></i></a>
-    <div class="links"><a href="faq.html" data-t="nav.faq">Perguntas</a><a href="baixar.html" data-t="nav.dl">Baixar o app</a><a href="integracoes.html" data-t="ft.api">Integrações · API</a><a href="https://app.kombrio.com.br/client/#/privacidade" data-t="ft.priv">Política de privacidade</a><span class="soon" data-t="ft.terms">Termos de uso (em breve)</span></div>
+    <div class="links"><a href="faq.html" data-t="nav.faq">Perguntas</a><a href="baixar.html" data-t="nav.dl">Baixar o app</a><a href="integracoes.html" data-t="ft.api">Integrações · API</a><a href="https://app.kombrio.com.br/client/#/privacidade" data-t="ft.priv">Política de privacidade</a><a href="https://app.kombrio.com.br/termos/" data-t="ft.terms">Termos de uso</a></div>
     <div class="ft-contact"><a href="mailto:contato@kombrio.com.br">contato@kombrio.com.br</a><a data-wa href="https://wa.me/5521995852273">WhatsApp +55 21 99585-2273</a><span data-t="ft.city">© 2026 Kombrio · Rio de Janeiro</span></div>
   </div>
 </footer>
@@ -165,7 +166,7 @@ window.PAGE_T = {
     'meta.title': 'Kombrio · More customers, less paperwork',
     'h.pill': 'For restaurants, shops, activities and services', 'h.title': 'More customers, <em>less paperwork</em>.',
     'h.lead': 'Tour guides recommend your business to visitors in Rio de Janeiro. Kombrio organises the recording of referrals, the follow-up of sales and the management of commissions. You set the terms and only pay a commission on the sales you record yourself.',
-    'h.cta': 'Register my business', 'h.sim': 'See how it works', 'h.t1': 'Free sign-up', 'h.t2': 'No monthly fee', 'h.t3': 'Nothing to install',
+    'h.cta': 'Register my business', 'h.sim': 'See how it works', 'h.t1': 'Free sign-up', 'h.t2': '30 days free, from R$ 0 per month', 'h.t3': 'Nothing to install',
     'm.k': 'Kombrio Partner', 'm.t': 'Scan', 'm.ok': 'Visit recorded', 'm.okd': 'Recommended by a guide · 4 people', 'm.btn': 'Enter the bill amount',
     's.k': 'How it works', 's.t': 'Three steps, that’s it', 's.i': 'Everything happens on a phone, with no card machine and no app store download.',
     's.1t': 'Joining', 's.1p': 'Register your business in a few minutes. Kombrio checks your registration.',
@@ -173,7 +174,7 @@ window.PAGE_T = {
     's.3t': 'Management', 's.3p': 'You enter the sale amount; Kombrio calculates the commissions and organises the payouts to the guides.',
     'a.k': 'Why Kombrio', 'a.t': 'Made for businesses that welcome customers', 'a.i': 'Guides bring you new customers. You stay in control of your rules and your cash.',
     'f.k': 'Frequently asked questions', 'f.t': 'The essentials in a few lines',
-    'f.1q': 'How much does it cost?', 'f.1a': 'Sign-up is free and there is no monthly fee. You pay the commission you chose. When the guide is present, there is also a management fee, shown before you pay. No sale, no commission.',
+    'f.1q': 'How much does it cost?', 'f.1a': 'Sign-up is free and plans start at R$ 0 per month, with 30 days free. You pay the commission you chose; when the guide is present, there is also a management fee of 10% of that commission. No sale, no commission. See the Plans page.',
     'f.2q': 'Do I need any equipment?', 'f.2a': 'No. Any phone with a camera will do. Kombrio runs in the browser; you can add a shortcut to your home screen.',
     'f.3q': 'Why trust Kombrio?', 'f.3a': 'Everything is recorded. On your dashboard and in the monthly report, each visit shows the guide, the sale amount and the commission. Before paying, you can dispute a visit. Each guide’s Cadastur registration is checked by Kombrio before they receive any payout.',
     'f.more': 'See all questions ›',
@@ -196,7 +197,7 @@ window.PAGE_T = {
     'meta.title': 'Kombrio · Plus de clients, moins de paperasse',
     'h.pill': 'Pour les restaurants, boutiques, activités et services', 'h.title': 'Plus de clients, <em>moins de paperasse</em>.',
     'h.lead': 'Des guides de tourisme recommandent votre établissement aux visiteurs de Rio de Janeiro. Kombrio organise l’enregistrement des recommandations, le suivi des ventes et la gestion des commissions. Vous fixez les conditions et ne payez une commission que sur les ventes que vous enregistrez vous-même.',
-    'h.cta': 'Inscrire mon établissement', 'h.sim': 'Voir comment ça marche', 'h.t1': 'Inscription gratuite', 'h.t2': 'Sans abonnement', 'h.t3': 'Rien à installer',
+    'h.cta': 'Inscrire mon établissement', 'h.sim': 'Voir comment ça marche', 'h.t1': 'Inscription gratuite', 'h.t2': '30 jours gratuits, dès 0 R$ par mois', 'h.t3': 'Rien à installer',
     'm.k': 'Kombrio Partenaire', 'm.t': 'Scanner', 'm.ok': 'Visite enregistrée', 'm.okd': 'Recommandée par un guide · 4 personnes', 'm.btn': 'Saisir le montant de l’addition',
     's.k': 'Comment ça marche', 's.t': 'Trois étapes, c’est tout', 's.i': 'Tout se passe sur le téléphone, sans terminal ni application à télécharger.',
     's.1t': 'Adhésion', 's.1p': 'Inscrivez votre établissement en quelques minutes. Kombrio vérifie l’inscription.',
@@ -204,7 +205,7 @@ window.PAGE_T = {
     's.3t': 'Gestion', 's.3p': 'Vous saisissez le montant de la vente ; Kombrio calcule les commissions et organise les reversements aux guides.',
     'a.k': 'Pourquoi Kombrio', 'a.t': 'Pensé pour ceux qui accueillent des clients', 'a.i': 'Les guides vous amènent de nouveaux clients. Vous gardez la main sur vos règles et votre caisse.',
     'f.k': 'Questions fréquentes', 'f.t': 'L’essentiel en quelques lignes',
-    'f.1q': 'Combien ça coûte ?', 'f.1a': 'L’inscription est gratuite et il n’y a pas d’abonnement. Vous payez la commission que vous avez choisie. Quand le guide est présent, il y a aussi des frais de gestion, affichés avant le paiement. Pas de vente, pas de commission.',
+    'f.1q': 'Combien ça coûte ?', 'f.1a': 'L’inscription est gratuite et les offres commencent à 0 R$ par mois, avec 30 jours gratuits. Vous payez la commission que vous avez choisie ; quand le guide est présent, il y a aussi des frais de gestion de 10 % de cette commission. Pas de vente, pas de commission. Voir la page Offres.',
     'f.2q': 'Faut-il du matériel ?', 'f.2a': 'Non. N’importe quel téléphone avec appareil photo suffit. Kombrio fonctionne dans le navigateur ; vous pouvez ajouter un raccourci sur l’écran d’accueil.',
     'f.3q': 'Pourquoi faire confiance à Kombrio ?', 'f.3a': 'Tout est enregistré. Dans votre tableau de bord et le relevé mensuel, chaque visite apparaît avec le guide, le montant de la vente et la commission. Avant de payer, vous pouvez contester une visite. Le Cadastur de chaque guide est vérifié par Kombrio avant tout reversement.',
     'f.more': 'Voir toutes les questions ›',
@@ -222,6 +223,6 @@ window.PAGE_T = {
   }
 };
 </script>
-<script src="site.js?v=9"></script>
+<script src="site.js?v=10"></script>
 </body>
 </html>

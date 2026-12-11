@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&display=swap">
-  <link rel="stylesheet" href="site.css?v=9">
+  <link rel="stylesheet" href="site.css?v=10">
 </head>
 <body>
 <header class="top">
@@ -23,6 +23,7 @@
     <a class="logo" href="./"><img src="icon.svg" alt="">kombrio<i></i></a>
     <nav class="nav">
       <a class="lk" href="./" data-t="nav.partners">Estabelecimentos</a>
+      <a class="lk" href="planos.html" data-t="nav.plans">Planos</a>
       <a class="lk" href="guias.html" data-t="nav.guides">Guias</a>
       <a class="lk on" href="faq.html" data-t="nav.faq">Perguntas</a>
       <a class="lk" href="baixar.html" data-t="nav.dl">Baixar o app</a>
@@ -45,7 +46,7 @@
       </div>
       <div class="faq">
         <div id="aud-estabelecimentos" class="group">
-          <details><summary data-t="p.1q">Quanto custa?</summary><p data-t="p.1a">O cadastro é gratuito e não há mensalidade. Você paga a comissão que escolheu. Quando o guia está presente, há também uma taxa de gestão, mostrada antes do pagamento. Sem venda, nenhuma comissão.</p></details>
+          <details><summary data-t="p.1q">Quanto custa?</summary><p data-t="p.1a">O cadastro é gratuito e os planos começam em R$ 0 por mês, com 30 dias grátis. Você paga a comissão que escolheu; quando o guia está presente, há também uma taxa de gestão de 10 % dessa comissão. Sem venda, nenhuma comissão. Veja a página Planos.</p></details>
           <details><summary data-t="p.2q">Como cadastro meu estabelecimento?</summary><p data-t="p.2a">Pelo botão «Cadastrar meu estabelecimento», em poucos minutos pelo celular. A Kombrio valida o cadastro e você recebe um e-mail de boas-vindas.</p></details>
           <details><summary data-t="p.3q">Preciso de equipamento ou de instalar algo?</summary><p data-t="p.3a">Não. Qualquer celular com câmera serve. A Kombrio funciona no navegador; se quiser, adicione o atalho à tela inicial.</p></details>
           <details><summary data-t="p.4q">Como sei que o cliente veio por um guia?</summary><p data-t="p.4a">O cliente mostra um QR pessoal, enviado pelo guia. A sua equipe escaneia e a visita fica registrada com o guia que recomendou.</p></details>
@@ -101,7 +102,7 @@ window.PAGE_T = {
     'meta.title': 'Kombrio · Frequently asked questions',
     'h.t': 'Frequently asked questions', 'h.i': 'The key answers for everyone. Can’t find yours? Get in touch.',
     'tab.p': 'Businesses', 'tab.g': 'Guides', 'tab.a': 'Agencies', 'tab.c': 'Tourists',
-    'p.1q': 'How much does it cost?', 'p.1a': 'Sign-up is free and there is no monthly fee. You pay the commission you chose. When the guide is present, there is also a management fee, shown before you pay. No sale, no commission.',
+    'p.1q': 'How much does it cost?', 'p.1a': 'Sign-up is free and plans start at R$ 0 per month, with 30 days free. You pay the commission you chose; when the guide is present, there is also a management fee of 10% of that commission. No sale, no commission. See the Plans page.',
     'p.2q': 'How do I register my business?', 'p.2a': 'With the “Register my business” button, in a few minutes on your phone. Kombrio approves your registration and you receive a welcome email.',
     'p.3q': 'Do I need equipment or to install anything?', 'p.3a': 'No. Any phone with a camera will do. Kombrio runs in the browser; you can add a shortcut to your home screen.',
     'p.4q': 'How do I know a customer came through a guide?', 'p.4a': 'The customer shows a personal QR sent by the guide. Your team scans it and the visit is recorded with the guide who recommended it.',
@@ -139,7 +140,7 @@ window.PAGE_T = {
     'meta.title': 'Kombrio · Questions fréquentes',
     'h.t': 'Questions fréquentes', 'h.i': 'Les réponses essentielles, pour chacun. Vous ne trouvez pas la vôtre ? Écrivez-nous.',
     'tab.p': 'Établissements', 'tab.g': 'Guides', 'tab.a': 'Agences', 'tab.c': 'Touristes',
-    'p.1q': 'Combien ça coûte ?', 'p.1a': 'L’inscription est gratuite et il n’y a pas d’abonnement. Vous payez la commission que vous avez choisie. Quand le guide est présent, il y a aussi des frais de gestion, affichés avant le paiement. Pas de vente, pas de commission.',
+    'p.1q': 'Combien ça coûte ?', 'p.1a': 'L’inscription est gratuite et les offres commencent à 0 R$ par mois, avec 30 jours gratuits. Vous payez la commission que vous avez choisie ; quand le guide est présent, il y a aussi des frais de gestion de 10 % de cette commission. Pas de vente, pas de commission. Voir la page Offres.',
     'p.2q': 'Comment inscrire mon établissement ?', 'p.2a': 'Par le bouton « Inscrire mon établissement », en quelques minutes sur votre téléphone. Kombrio valide l’inscription et vous recevez un e-mail de bienvenue.',
     'p.3q': 'Faut-il du matériel ou installer quelque chose ?', 'p.3a': 'Non. N’importe quel téléphone avec appareil photo suffit. Kombrio fonctionne dans le navigateur ; vous pouvez ajouter un raccourci sur l’écran d’accueil.',
     'p.4q': 'Comment savoir qu’un client vient d’un guide ?', 'p.4a': 'Le client montre un QR personnel envoyé par le guide. Votre équipe le scanne et la visite est enregistrée avec le guide qui l’a recommandée.',
@@ -180,7 +181,7 @@ window.PAGE_T = {
 <footer>
   <div class="wrap">
     <a class="logo" href="./"><img src="icon.svg" alt="">kombrio<i></i></a>
-    <div class="links"><a href="faq.html" data-t="nav.faq">Perguntas</a><a href="baixar.html" data-t="nav.dl">Baixar o app</a><a href="integracoes.html" data-t="ft.api">Integrações · API</a><a href="https://app.kombrio.com.br/client/#/privacidade" data-t="ft.priv">Política de privacidade</a><span class="soon" data-t="ft.terms">Termos de uso (em breve)</span></div>
+    <div class="links"><a href="faq.html" data-t="nav.faq">Perguntas</a><a href="baixar.html" data-t="nav.dl">Baixar o app</a><a href="integracoes.html" data-t="ft.api">Integrações · API</a><a href="https://app.kombrio.com.br/client/#/privacidade" data-t="ft.priv">Política de privacidade</a><a href="https://app.kombrio.com.br/termos/" data-t="ft.terms">Termos de uso</a></div>
     <div class="ft-contact"><a href="mailto:contato@kombrio.com.br">contato@kombrio.com.br</a><a data-wa href="https://wa.me/5521995852273">WhatsApp +55 21 99585-2273</a><span data-t="ft.city">© 2026 Kombrio · Rio de Janeiro</span></div>
   </div>
 </footer>
@@ -192,6 +193,6 @@ window.PAGE_T = {
   <a href="baixar.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-t="nav.dl">Baixar o app</span></a>
 </nav>
 
-<script src="site.js?v=9"></script>
+<script src="site.js?v=10"></script>
 </body>
 </html>
