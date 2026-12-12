@@ -168,7 +168,7 @@ footer .links a,footer .links span{display:inline-block;margin:0 14px 6px 0;max-
   .tile h3{margin:0 0 2px;align-self:end}
   .band{padding:22px}
   .band>div{margin-right:0}
-  .band .btns,.band .btns .btn{width:100%}
+  .band .btns{width:calc(100% + 12px)}
   .band .btns .btn{flex:1 1 100%}
   .group summary{padding:14px 16px}
   .group details p{padding:0 16px 16px}
@@ -194,3 +194,13 @@ footer .links a,footer .links span{display:inline-block;margin:0 14px 6px 0;max-
 .langsw:focus-within{box-shadow:0 0 0 2px var(--brand)}
 /* pied de page : contact (23/11) */
 .ft-contact a,.ft-contact span{display:inline-block;margin:0 14px 6px 0}
+
+/* 12/12/2026 : contact derrière des boutons (e-mail et numéro jamais écrits en clair) */
+.btn.line{background:#fff;color:var(--brand)}
+.btn[data-wa] svg,.btn[data-mail] svg{flex:none;width:20px;height:20px;margin-right:9px}
+.ft-contact{display:flex;flex-wrap:wrap;align-items:center}
+footer .ft-ico{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;margin:0 8px 0 0;border-radius:12px;background:rgba(255,255,255,.08);color:#CFE3E0}
+footer .ft-ico svg{flex:none;width:21px;height:21px}
+footer .ft-ico.vu{padding:0 14px}
+footer .ft-ico span{margin-left:8px}
+footer .ft-contact>span{margin-left:6px}

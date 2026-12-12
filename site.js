@@ -1,16 +1,20 @@
 /* Kombrio · site public : langues (PT par défaut, EN, FR), contact, onglets de la FAQ.
    Les textes portugais sont dans le HTML ; chaque page ajoute ses traductions dans window.PAGE_T. */
 (function () {
-  var WHATSAPP = '5521995852273'; // numéro Kombrio confirmé par JC le 23/11/2026
+  // 12/12/2026 (JC) : e-mail et numéro jamais écrits en clair dans les pages ni ici, contre les robots à spam.
+  // Ils sont recomposés seulement au clic (data-wa, data-mail). Numéro Kombrio confirmé par JC le 23/11/2026.
+  var LANG = 'pt';
+  function numero() { return ['2273', '9585', '219', '55'].reverse().join(''); }
+  function adresse() { return ['br', 'com', 'kombrio'].reverse().join('.').replace(/^/, 'contato' + String.fromCharCode(64)); }
   var COMMON = {
     en: {
       'nav.partners': 'Businesses', 'nav.plans': 'Plans', 'nav.guides': 'Guides', 'nav.faq': 'FAQ', 'nav.dl': 'Get the app', 'nav.app': 'Sign in',
-      'c.t': 'Shall we talk?', 'c.p': 'Restaurant, shop, guide or agency in Rio: the Kombrio team answers you.', 'c.wa': 'Message us on WhatsApp',
+      'c.t': 'Shall we talk?', 'c.p': 'Restaurant, shop, guide or agency in Rio: the Kombrio team answers you.', 'c.wa': 'Message us on WhatsApp', 'c.mail': 'Send an e-mail',
       'ft.priv': 'Privacy policy', 'ft.terms': 'Terms of use', 'ft.api': 'Integrations · API', 'ft.city': '© 2026 Kombrio · Rio de Janeiro'
     },
     fr: {
       'nav.partners': 'Établissements', 'nav.plans': 'Offres', 'nav.guides': 'Guides', 'nav.faq': 'FAQ', 'nav.dl': 'Installer l’app', 'nav.app': 'Connexion',
-      'c.t': 'On en parle ?', 'c.p': 'Restaurant, boutique, guide ou agence à Rio : l’équipe Kombrio vous répond.', 'c.wa': 'Écrire sur WhatsApp',
+      'c.t': 'On en parle ?', 'c.p': 'Restaurant, boutique, guide ou agence à Rio : l’équipe Kombrio vous répond.', 'c.wa': 'Écrire sur WhatsApp', 'c.mail': 'Écrire un e-mail',
       'ft.priv': 'Politique de confidentialité', 'ft.terms': 'Conditions d’utilisation', 'ft.api': 'Intégrations · API', 'ft.city': '© 2026 Kombrio · Rio de Janeiro'
     }
   };
@@ -40,10 +44,19 @@
     var sels = document.querySelectorAll('.langsw select'), lbls = document.querySelectorAll('.langsw-l');
     for (var j = 0; j < sels.length; j++) sels[j].value = l;
     for (var k = 0; k < lbls.length; k++) lbls[k].textContent = l.toUpperCase();
-    var was = document.querySelectorAll('[data-wa]');
-    for (var w = 0; w < was.length; w++) was[w].href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(WA_MSG[l]);
+    LANG = l;
     if (typeof window.onLang === 'function') window.onLang(l);
   }
+  var was = document.querySelectorAll('[data-wa]');
+  for (var w = 0; w < was.length; w++) was[w].onclick = function () { this.href = 'https://wa.me/' + numero() + '?text=' + encodeURIComponent(WA_MSG[LANG]); };
+  // E-mail : ouvre la messagerie et montre l'adresse (utile sur un ordinateur sans messagerie installée).
+  var mails = document.querySelectorAll('[data-mail]');
+  for (var m = 0; m < mails.length; m++) mails[m].onclick = function () {
+    var a = adresse(), sujet = this.getAttribute('data-mail'), txt = this.querySelector('span');
+    this.href = 'mailto:' + a + (sujet ? '?subject=' + encodeURIComponent(sujet) : '');
+    if (!txt) { txt = document.createElement('span'); this.appendChild(txt); this.className += ' vu'; }
+    txt.textContent = a;
+  };
   // Choix manuel : mémorisé (clé « -choix », l'ancienne clé était posée d'office et bloquait la détection).
   var KEY = 'kombrio-site-lang-choix';
   var sels0 = document.querySelectorAll('.langsw select');
