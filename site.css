@@ -198,9 +198,11 @@ footer .links a,footer .links span{display:inline-block;margin:0 14px 6px 0;max-
 /* 12/12/2026 : contact derrière des boutons (e-mail et numéro jamais écrits en clair) */
 .btn.line{background:#fff;color:var(--brand)}
 .btn[data-wa] svg,.btn[data-mail] svg{flex:none;width:20px;height:20px;margin-right:9px}
-.ft-contact{display:flex;flex-wrap:wrap;align-items:center}
+.ft-contact{display:flex;flex-wrap:wrap;align-items:center;width:100%}
 footer .ft-ico{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;margin:0 8px 0 0;border-radius:12px;background:rgba(255,255,255,.08);color:#CFE3E0}
 footer .ft-ico svg{flex:none;width:21px;height:21px}
 footer .ft-ico.vu{padding:0 14px}
 footer .ft-ico span{margin-left:8px}
-footer .ft-contact>span{margin-left:6px}
+/* ligne du bas calée sur celle du haut : icônes sous le logo, © au bord droit comme les liens */
+footer .ft-contact>span{margin:0 0 0 auto;line-height:1.2}
+footer .links a:last-child{margin-right:0}
